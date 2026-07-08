@@ -3,9 +3,6 @@ from client import OpenAICompatibleClient
 import prompt
 from tools import available_tools
 import re
-API_KEY = "sk-f0d37ebff3e4473d9e11ac225f164d10"
-BASE_URL = "https://api.deepseek.com"
-MODEL_ID = "deepseek-v4-pro"
 
 llm = OpenAICompatibleClient(
     model=MODEL_ID,
