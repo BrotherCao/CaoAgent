@@ -5,7 +5,7 @@ from log import LogUtil
 import os
 
 # 加载.env中的环境变量
-load_dotenv()
+load_dotenv(override=True)
 TAG = 'HelloAgentLLM'
 class HelloAgentLLM:
     """
@@ -24,7 +24,7 @@ class HelloAgentLLM:
             LogUtil.error(TAG, "模型ID，API密钥和服务地址必须被提供或定义在env文件中。") 
             raise ValueError("模型ID，API密钥和服务地址必须被提供或定义在env文件中。")
         
-        self.client = OpenAI(api_key=apiKey, base_url=baseUrl, timeout=timeout)
+        self.client = OpenAI(api_key=self.apiKey, base_url=self.baseUrl, timeout=timeout)
 
     def think(self, messages: List[Dict[str, str]], temperature: float = 0) -> str:
         LogUtil.info(TAG, f"🧠正在调用{self.model}模型...")

@@ -4,7 +4,7 @@ from serpapi import SerpApiClient
 from log import LogUtil
 from dotenv import load_dotenv
 
-load_dotenv()
+load_dotenv(override=True)
 TAG = "tools"
 
 def get_weather(city: str) -> str:
@@ -34,7 +34,6 @@ def search(query: str) -> str:
     LogUtil.info(TAG, f"正在执行网页搜索{query}")
     try:
         api_key = os.getenv("SERPAPI_API_KEY")
-        LogUtil.info(TAG, f"api_key: {api_key}")
         if not api_key:
             return "错误，未配置apikey"
         
